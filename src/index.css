@@ -1,0 +1,262 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* DeltaMC Gaming Design System - Dark theme with neon accents */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Dark gaming palette */
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Emerald green - Minecraft inspired */
+    --primary: 142 76% 45%;
+    --primary-foreground: 222 47% 6%;
+
+    /* Deep purple accent */
+    --secondary: 267 84% 55%;
+    --secondary-foreground: 210 40% 98%;
+
+    /* Muted dark */
+    --muted: 222 30% 14%;
+    --muted-foreground: 215 20% 55%;
+
+    /* Cyan accent */
+    --accent: 187 92% 50%;
+    --accent-foreground: 222 47% 6%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 222 30% 18%;
+    --input: 222 30% 18%;
+    --ring: 142 76% 45%;
+
+    --radius: 0.75rem;
+
+    /* Custom gaming colors */
+    --neon-green: 142 76% 45%;
+    --neon-cyan: 187 92% 50%;
+    --neon-purple: 267 84% 55%;
+    --neon-orange: 25 95% 55%;
+    --neon-pink: 330 85% 60%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(142 76% 45%), hsl(187 92% 50%));
+    --gradient-secondary: linear-gradient(135deg, hsl(267 84% 55%), hsl(330 85% 60%));
+    --gradient-dark: linear-gradient(180deg, hsl(222 47% 8%), hsl(222 47% 4%));
+    
+    /* Glow effects */
+    --glow-green: 0 0 20px hsl(142 76% 45% / 0.5), 0 0 40px hsl(142 76% 45% / 0.3);
+    --glow-cyan: 0 0 20px hsl(187 92% 50% / 0.5), 0 0 40px hsl(187 92% 50% / 0.3);
+    --glow-purple: 0 0 20px hsl(267 84% 55% / 0.5), 0 0 40px hsl(267 84% 55% / 0.3);
+
+    /* Sidebar */
+    --sidebar-background: 222 47% 6%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 142 76% 45%;
+    --sidebar-primary-foreground: 222 47% 6%;
+    --sidebar-accent: 222 30% 14%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 222 30% 18%;
+    --sidebar-ring: 142 76% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Orbitron', sans-serif;
+    @apply font-bold tracking-wide;
+  }
+}
+
+@layer components {
+  /* Neon text glow effect */
+  .text-glow-green {
+    text-shadow: 0 0 10px hsl(var(--neon-green) / 0.8), 
+                 0 0 20px hsl(var(--neon-green) / 0.6),
+                 0 0 30px hsl(var(--neon-green) / 0.4);
+  }
+
+  .text-glow-cyan {
+    text-shadow: 0 0 10px hsl(var(--neon-cyan) / 0.8), 
+                 0 0 20px hsl(var(--neon-cyan) / 0.6),
+                 0 0 30px hsl(var(--neon-cyan) / 0.4);
+  }
+
+  .text-glow-purple {
+    text-shadow: 0 0 10px hsl(var(--neon-purple) / 0.8), 
+                 0 0 20px hsl(var(--neon-purple) / 0.6),
+                 0 0 30px hsl(var(--neon-purple) / 0.4);
+  }
+
+  /* Box glow effects */
+  .box-glow-green {
+    box-shadow: 0 0 20px hsl(var(--neon-green) / 0.3),
+                0 0 40px hsl(var(--neon-green) / 0.2),
+                inset 0 0 20px hsl(var(--neon-green) / 0.1);
+  }
+
+  .box-glow-cyan {
+    box-shadow: 0 0 20px hsl(var(--neon-cyan) / 0.3),
+                0 0 40px hsl(var(--neon-cyan) / 0.2),
+                inset 0 0 20px hsl(var(--neon-cyan) / 0.1);
+  }
+
+  .box-glow-purple {
+    box-shadow: 0 0 20px hsl(var(--neon-purple) / 0.3),
+                0 0 40px hsl(var(--neon-purple) / 0.2),
+                inset 0 0 20px hsl(var(--neon-purple) / 0.1);
+  }
+
+  /* Gradient backgrounds */
+  .bg-gradient-gaming {
+    background: linear-gradient(135deg, hsl(222 47% 8%), hsl(222 47% 4%));
+  }
+
+  .bg-gradient-hero {
+    background: radial-gradient(ellipse at top, hsl(222 47% 12%) 0%, hsl(222 47% 4%) 70%);
+  }
+
+  /* Animated border gradient */
+  .border-gradient {
+    position: relative;
+    background: hsl(var(--card));
+    border-radius: var(--radius);
+  }
+
+  .border-gradient::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: calc(var(--radius) + 2px);
+    background: linear-gradient(135deg, hsl(var(--neon-green)), hsl(var(--neon-cyan)), hsl(var(--neon-purple)));
+    z-index: -1;
+    opacity: 0.7;
+  }
+
+  /* Glass morphism */
+  .glass {
+    background: hsl(var(--card) / 0.6);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+
+  /* Gaming card style */
+  .gaming-card {
+    @apply relative overflow-hidden rounded-xl border border-border bg-card p-6;
+    transition: all 0.3s ease;
+  }
+
+  .gaming-card:hover {
+    @apply border-primary;
+    box-shadow: 0 0 30px hsl(var(--neon-green) / 0.2);
+    transform: translateY(-4px);
+  }
+
+  .gaming-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, hsl(var(--neon-green)), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .gaming-card:hover::before {
+    opacity: 1;
+  }
+
+  /* Pixel corners decoration */
+  .pixel-corners {
+    clip-path: polygon(
+      0 8px, 8px 8px, 8px 0,
+      calc(100% - 8px) 0, calc(100% - 8px) 8px, 100% 8px,
+      100% calc(100% - 8px), calc(100% - 8px) calc(100% - 8px), calc(100% - 8px) 100%,
+      8px 100%, 8px calc(100% - 8px), 0 calc(100% - 8px)
+    );
+  }
+}
+
+@layer utilities {
+  /* Animations */
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  @keyframes gradient-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-shimmer {
+    background: linear-gradient(90deg, transparent, hsl(var(--foreground) / 0.1), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  .animate-gradient {
+    background-size: 200% 200%;
+    animation: gradient-shift 3s ease infinite;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary));
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.8);
+  }
+}
